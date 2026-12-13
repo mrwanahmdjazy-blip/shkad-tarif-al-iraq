@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d1117">
+<title>شكد تعرف العراق؟</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e14;
+    --bg2:#121821;
+    --card:#161e29;
+    --card2:#1d2735;
+    --line:#26323f;
+    --txt:#e8eef5;
+    --muted:#8d9cae;
+    --accent:#3fb98a;
+    --accent2:#2c8f69;
+    --gold:#f0b429;
+    --bad:#e0525e;
+    --shadow:0 12px 34px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:'Cairo',system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1000px 600px at 85% -10%, rgba(63,185,138,.14), transparent 60%),
+      radial-gradient(900px 500px at 5% 105%, rgba(240,180,41,.09), transparent 60%),
+      var(--bg);
+    color:var(--txt);
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px;
+    overflow-x:hidden;
+  }
+  .app{
+    width:100%;
+    max-width:520px;
+    position:relative;
+  }
+  .screen{display:none}
+  .screen.on{display:block;animation:pop .3s ease}
+  @keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  /* ---------- start ---------- */
+  #start{text-align:center;padding:10px 0 6px}
+  .logo{
+    font-size:clamp(34px,10vw,46px);
+    font-weight:900;
+    line-height:1.25;
+    letter-spacing:-.5px;
+    background:linear-gradient(180deg,#fff,#cfe8dc 55%,var(--accent));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin:6px 0 2px;
+  }
+  .flagline{
+    width:120px;height:6px;border-radius:99px;margin:12px auto 0;
+    background:linear-gradient(90deg,#ce1126 33%,#fff 33% 66%,#000 66%);
+    box-shadow:0 0 0 1px var(--line);
+    position:relative;
+  }
+  .flagline::after{
+    content:"◆";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    font-size:11px;color:#0b8a4b;
+  }
+  .sub{color:var(--muted);font-size:15px;line-height:1.9;margin:14px 4px 0}
+  .facts{
+    display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:20px 0 24px;
+  }
+  .pill{
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:6px 12px;font-size:12.5px;color:#b9c7d6;font-weight:600;
+  }
+  .pill b{color:var(--accent)}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:inherit;font-weight:800;font-size:17px;cursor:pointer;
+    border:0;border-radius:16px;padding:16px 22px;width:100%;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+    color:#04211a;box-shadow:0 8px 22px rgba(63,185,138,.28);
+    transition:transform .12s ease, filter .12s ease;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .btn:active{transform:scale(.975);filter:brightness(.95)}
+  .btn.ghost{
+    background:var(--card);color:var(--txt);border:1px solid var(--line);
+    box-shadow:none;
+  }
+  .btn.small{font-size:14.5px;padding:13px 16px;border-radius:14px}
+
+  /* ---------- HUD ---------- */
+  .hud{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .hud .chip{
+    display:flex;align-items:center;gap:6px;background:var(--card);
+    border:1px solid var(--line);border-radius:12px;padding:7px 11px;
+    font-size:13px;font-weight:700;color:#c9d6e3;white-space:nowrap;
+  }
+  .hud .chip.score{color:var(--gold)}
+  .hud .chip b{font-variant-numeric:tabular-nums}
+  .spacer{flex:1}
+  .iconbtn{
+    width:40px;height:40px;flex:0 0 40px;border-radius:12px;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);color:var(--txt);
+    display:grid;place-items:center;font-size:17px;transition:background .15s;
+  }
+  .iconbtn:active{background:var(--card2)}
+  .iconbtn.off{color:#5d6b7c}
+
+  .timerbar{
+    height:8px;border-radius:99px;background:#1b2430;overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+  }
+  .timerbar > i{
+    display:block;height:100%;width:100%;border-radius:99px;
+    background:linear-gradient(90deg,var(--accent),#7de0b3);
+    transform-origin:right center;transform:scaleX(1);
+  }
+  .timerbar.warn > i{background:linear-gradient(90deg,#e0525e,#f08a5d)}
+  .timertext{
+    display:flex;justify-content:space-between;font-size:12px;color:var(--muted);
+    margin:7px 2px 0;font-weight:600;
+  }
+
+  /* ---------- question ---------- */
+  .qcard{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:22px;padding:20px 18px;
+    margin-top:14px;box-shadow:var(--shadow);
+    position:relative;overflow:hidden;
+    min-height:112px;display:flex;flex-direction:column;justify-content:center;
+  }
+  .qcard::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:4px;
+    background:linear-gradient(180deg,var(--accent),transparent);
+  }
+  .qtag{font-size:12px;color:var(--accent);font-weight:800;margin-bottom:7px;letter-spacing:.3px}
+  .qtext{font-size:clamp(17px,4.6vw,20px);font-weight:800;line-height:1.75;margin:0}
+
+  .answers{display:grid;gap:9px;margin-top:12px}
+  .ans{
+    font-family:inherit;text-align:right;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);color:var(--txt);
+    border-radius:15px;padding:15px 14px;font-size:15.5px;font-weight:700;
+    display:flex;align-items:center;gap:11px;line-height:1.4;
+    transition:background .15s,border-color .15s,transform .1s;
+    min-height:56px;
+  }
+  .ans:active{transform:scale(.99)}
+  .ans .k{
+    width:26px;height:26px;flex:0 0 26px;border-radius:8px;display:grid;place-items:center;
+    background:#0f1620;border:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  }
+  .ans.correct{background:rgba(63,185,138,.16);border-color:var(--accent);color:#b6f2d7}
+  .ans.correct .k{background:var(--accent);color:#04211a;border-color:var(--accent)}
+  .ans.wrong{background:rgba(224,82,94,.14);border-color:var(--bad);color:#ffc9cd}
+  .ans.wrong .k{background:var(--bad);color:#2a0407;border-color:var(--bad)}
+  .ans.dim{opacity:.45}
+  .ans:disabled{cursor:default}
+
+  /* ---------- feedback ---------- */
+  .flash{
+    position:fixed;inset:0;pointer-events:none;display:flex;
+    align-items:flex-start;justify-content:center;padding-top:16vh;
+    z-index:40;opacity:0;
+  }
+  .flash.show{animation:flashIn .85s ease forwards}
+  .flash .mark{
+    font-size:88px;font-weight:900;line-height:1;
+    filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));
+  }
+  .flash.ok .mark{color:var(--accent)}
+  .flash.no .mark{color:var(--bad)}
+  @keyframes flashIn{
+    0%{opacity:0;transform:scale(.6)}
+    18%{opacity:1;transform:scale(1.08)}
+    30%{transform:scale(1)}
+    75%{opacity:1}
+    100%{opacity:0;transform:scale(1.05)}
+  }
+
+  /* ---------- end ---------- */
+  #end{text-align:center}
+  .endcard{
+    background:linear-gradient(180deg,var(--card),var(--bg2));
+    border:1px solid var(--line);border-radius:24px;padding:26px 20px;
+    box-shadow:var(--shadow);
+  }
+  .medal{font-size:58px;line-height:1;margin-bottom:6px}
+  .grade{font-size:34px;font-weight:900;margin:2px 0 0;color:var(--gold)}
+  .gsub{color:var(--muted);font-size:14px;margin:4px 0 18px}
+  .bigscore{
+    font-size:52px;font-weight:900;color:#fff;line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .bigscore span{font-size:16px;color:var(--muted);font-weight:700;margin-inline-start:6px}
+  .stats{
+    display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:20px 0 22px;
+  }
+  .stat{
+    background:#0f1620;border:1px solid var(--line);border-radius:14px;padding:11px 8px;
+  }
+  .stat b{display:block;font-size:19px;color:var(--accent)}
+  .stat span{font-size:12px;color:var(--muted);font-weight:600}
+  .endbtns{display:grid;gap:9px}
+
+  .toast{
+    position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);
+    background:#e8eef5;color:#0a0e14;font-weight:800;font-size:14px;
+    padding:11px 18px;border-radius:99px;z-index:60;opacity:0;
+    transition:opacity .22s,transform .22s;pointer-events:none;
+    box-shadow:0 10px 30px rgba(0,0,0,.5);white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-height:680px){
+    .logo{font-size:32px}
+    .sub{margin-top:10px;font-size:14px}
+    .facts{margin:14px 0 18px}
+    .qcard{padding:16px 15px;min-height:96px}
+    .ans{padding:13px 12px;min-height:52px;font-size:15px}
+    .medal{font-size:46px}
+    .bigscore{font-size:44px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .flash.show{animation:none;opacity:0}
+    .screen.on{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== START ===== -->
+  <section id="start" class="screen on" aria-label="شاشة البداية">
+    <div class="logo">شكد تعرف العراق؟</div>
+    <div class="flagline" aria-hidden="true"></div>
+    <p class="sub">٢٥ سؤال سريع عن العراق.<br>كل سؤال عنده ١٥ ثانية، وكل ما تجاوب أسرع كل ما تاخذ نقاط أكثر.</p>
+    <div class="facts">
+      <div class="pill"><b>٢٥</b> سؤال</div>
+      <div class="pill"><b>١٥</b> ثانية للسؤال</div>
+      <div class="pill"><b>سرّع</b> = نقاط أكثر</div>
+    </div>
+    <button class="btn" id="playBtn" type="button">يلّا نبدي 🚀</button>
+    <button class="btn ghost small" id="soundBtnStart" type="button" style="margin-top:9px">
+      <span id="soundIconStart">🔊</span> <span id="soundTxtStart">الصوت مفتوح</span>
+    </button>
+  </section>
+
+  <!-- ===== GAME ===== -->
+  <section id="game" class="screen" aria-label="اللعبة">
+    <div class="hud">
+      <div class="chip"><span>سؤال</span><b id="qNum">١ / ٢٥</b></div>
+      <div class="chip score">★ <b id="scoreVal">٠</b></div>
+      <div class="spacer"></div>
+      <button class="iconbtn" id="soundBtn" type="button" aria-label="تشغيل أو إيقاف الصوت">🔊</button>
+    </div>
+
+    <div class="timerbar" id="timerbar"><i id="timerfill"></i></div>
+    <div class="timertext">
+      <span id="timeLeft">١٥ ثانية</span>
+      <span id="streakTxt"></span>
+    </div>
+
+    <div class="qcard">
+      <div class="qtag" id="qtag">معلومة</div>
+      <h2 class="qtext" id="qtext">…</h2>
+    </div>
+
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- ===== END ===== -->
+  <section id="end" class="screen" aria-label="النتيجة">
+    <div class="endcard">
+      <div class="medal" id="medal">🏅</div>
+      <h2 class="grade" id="grade">عفية</h2>
+      <p class="gsub" id="gsub">شغل نظيف!</p>
+      <div class="bigscore"><span id="endScore">٠</span><span>نقطة</span></div>
+      <div class="stats">
+        <div class="stat"><b id="stCorrect">٠</b><span>جواب صحيح</span></div>
+        <div class="stat"><b id="stWrong">٠</b><span>جواب خطأ</span></div>
+        <div class="stat"><b id="stBest">٠</b><span>أطول سلسلة</span></div>
+        <div class="stat"><b id="stTime">٠s</b><span>أسرع جواب</span></div>
+      </div>
+      <div class="endbtns">
+        <button class="btn" id="againBtn" type="button">العب مرة ثانية 🔁</button>
+        <button class="btn ghost" id="shareBtn" type="button">شارك النتيجة 📋</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="flash" id="flash" aria-hidden="true"><div class="mark" id="flashMark">✓</div></div>
+<div class="toast" id="toast">تم النسخ</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var QUESTIONS = [
+    {t:"محافظات", q:"شنو عاصمة العراق؟", a:["البصرة","بغداد","الموصل","أربيل"], c:1},
+    {t:"محافظات", q:"أي محافظة تلقى فيها أهوار الجبايش؟", a:["ذي قار","كربلاء","ديالى","صلاح الدين"], c:0},
+    {t:"محافظات", q:"محافظة العراق اللي تطل على الخليج بس؟", a:["ميسان","البصرة","النجف","واسط"], c:1},
+    {t:"محافظات", q:"مدينة الحلة مركز أي محافظة؟", a:["بابل","الديوانية","كربلاء","النجف"], c:0},
+    {t:"أكلات", q:"شنو الطبق العراقي اللي يتعمل من الرز والسمك المشوي؟", a:["مسگوف","كباب","قيمة","برياني"], c:0},
+    {t:"أكلات", q:"الحلاوة الطحينية العراقية أكثر شي تتسمى؟", a:["من السما","زلابية","كليجة","بقلاوة"], c:0},
+    {t:"أكلات", q:"«دولمة» عراقية تنلف بورق شنو؟", a:["العنب","الملفوف","الباذنجان","كلها صحيحة"], c:3},
+    {t:"أكلات", q:"شنو المكون الأساسي لحلو «الكليجة»؟", a:["التمر","الجوز والطحين","الشوكولاتة","الحليب"], c:1},
+    {t:"أمثال", q:"«الجار قبل الدار» يعني شنو؟", a:["الدار أهم","الجار أهم من الدار","الدار غالية","الجار بعيد"], c:1},
+    {t:"أمثال", q:"«إللي ما يعرف الصقر يشويه» معناها؟", a:["الصقر حلو","ما يعرف قيمة الشي الثمين","الشوي صعب","الصقر نادر"], c:1},
+    {t:"أمثال", q:"«يا داخل بين البصلة وقشرتها ما ينوبك إلا ريحتها» تقال لمنو؟", a:["لللي يتدخل بغير شغله","للطبيب","للتاجر","للمسافر"], c:0},
+    {t:"أمثال", q:"«الطول طول نخلة والعقل عقل صخلة» تقال للشخص؟", a:["الطويل الذكي","الطويل بلا عقل","القصير","الغني"], c:1},
+    {t:"مشاهير", q:"منو كتب «مقدمة ابن خلدون»؟", a:["ابن خلدون","الجاحظ","الرصافي","السياب"], c:0},
+    {t:"مشاهير", q:"الشاعر العراقي صاحب قصيدة «أنشودة المطر»؟", a:["الجواهري","بدر شاكر السياب","الرصافي","نازك الملائكة"], c:1},
+    {t:"مشاهير", q:"«أم كلثوم» العراقية المشهورة بلقب؟", a:["سليمة مراد","لميعة توفيق","عفيفة إسكندر","زهور حسين"], c:0},
+    {t:"مشاهير", q:"منو الملحن العراقي صاحب «بغداد يا بلد الرشيد»؟", a:["كاظم الساهر","حسين قدوري","رياض البندك","جميل بشير"], c:1},
+    {t:"تاريخ", q:"سنة كم تأسست الدولة العراقية الحديثة؟", a:["١٩٢١","١٩٣٢","١٩٥٨","١٩١٤"], c:0},
+    {t:"تاريخ", q:"شنو اسم أقدم حضارة قامت بجنوب العراق؟", a:["السومرية","الآشورية","البابلية","الأكدية"], c:0},
+    {t:"تاريخ", q:"مدينة بابل اشتهرت بحدائقها المعلقة وبأي ملك؟", a:["حمورابي","نبوخذ نصر","سرجون","كوديا"], c:1},
+    {t:"تاريخ", q:"سنة كم صار تأميم النفط بالعراق؟", a:["١٩٦٨","١٩٧٢","١٩٧٩","١٩٥٨"], c:1},
+    {t:"كرة قدم", q:"سنة كم فاز المنتخب العراقي بكأس آسيا؟", a:["٢٠٠٤","٢٠٠٧","٢٠١١","٢٠١٥"], c:1},
+    {t:"كرة قدم", q:"شنو لقب المنتخب العراقي؟", a:["أسود الرافدين","النسور","الصقور","الفدائيين"], c:0},
+    {t:"كرة قدم", q:"أي نادي عراقي معروف بلقب «الزعيم»؟", a:["الطلبة","الزوراء","الشرطة","الطيران"], c:1},
+    {t:"كرة قدم", q:"منو اللاعب العراقي اللي لعب لمانشستر يونايتد؟", a:["يونس محمود","علي الحمادي","زيد تحسين","أيمن حسين"], c:2},
+    {t:"كرة قدم", q:"الملعب اللي يلعب بيه المنتخب العراقي ببغداد؟", a:["ملعب الشعب","ملعب البصرة الدولي","ملعب الكرخ","ملعب النجف"], c:0}
+  ];
+
+  var TOTAL_TIME = 15;
+  var PER_Q = 25;
+
+  var el = function(id){ return document.getElementById(id); };
+
+  var state = {
+    order: [],
+    idx: 0,
+    score: 0,
+    correct: 0,
+    wrong: 0,
+    streak: 0,
+    bestStreak: 0,
+    fastest: 0,
+    locked: true,
+    sound: true,
+    timeLeft: TOTAL_TIME,
+    raf: 0,
+    startTs: 0
+  };
+
+  var els = {
+    start: el("start"), game: el("game"), end: el("end"),
+    qNum: el("qNum"), scoreVal: el("scoreVal"),
+    qtag: el("qtag"), qtext: el("qtext"), answers: el("answers"),
+    timerbar: el("timerbar"), timerfill: el("timerfill"),
+    timeLeft: el("timeLeft"), streakTxt: el("streakTxt"),
+    flash: el("flash"), flashMark: el("flashMark"),
+    medal: el("medal"), grade: el("grade"), gsub: el("gsub"),
+    endScore: el("endScore"), stCorrect: el("stCorrect"), stWrong: el("stWrong"),
+    stBest: el("stBest"), stTime: el("stTime"),
+    soundBtn: el("soundBtn"), soundBtnStart: el("soundBtnStart"),
+    soundIconStart: el("soundIconStart"), soundTxtStart: el("soundTxtStart"),
+    toast: el("toast")
+  };
+
+  /* ---------- helpers ---------- */
+  var AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+  function ar(n){
+    return String(n).replace(/[0-9]/g, function(d){ return AR[+d]; });
+  }
+  function shuffle(arr){
+    var a = arr.slice();
+    for(var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function show(screen){
+    [els.start, els.game, els.end].forEach(function(s){ s.classList.remove("on"); });
+    screen.classList.add("on");
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- audio (Web Audio, no files) ---------- */
+  var actx = null;
+  function audio(){
+    if(!state.sound) return null;
+    try{
+      if(!actx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return null;
+        actx = new AC();
+      }
+      if(actx.state === "suspended"){ actx.resume(); }
+      return actx;
+    }catch(e){ return null; }
+  }
+  function beep(freq, dur, type, vol, delay, slideTo){
+    var ctx = audio();
+    if(!ctx) return;
+    var t0 = ctx.currentTime + (delay || 0);
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    if(slideTo){ osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur); }
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(vol == null ? 0.16 : vol, t0 + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.03);
+  }
+  var sfx = {
+    tap: function(){ beep(520, 0.07, "triangle", 0.08); },
+    correct: function(){ beep(660, 0.12, "sine", 0.15); beep(880, 0.16, "sine", 0.14, 0.1); beep(1180, 0.2, "sine", 0.1, 0.2); },
+    wrong: function(){ beep(200, 0.2, "sawtooth", 0.1, 0, 130); beep(150, 0.24, "square", 0.06, 0.08); },
+    tick: function(){ beep(1000, 0.045, "square", 0.05); },
+    over: function(){ beep(300, 0.28, "sawtooth", 0.08, 0, 110); },
+    end: function(){ beep(523, 0.16, "sine", 0.13); beep(659, 0.16, "sine", 0.13, 0.14); beep(784, 0.16, "sine", 0.13, 0.28); beep(1046, 0.34, "sine", 0.13, 0.42); }
+  };
+
+  function setSoundUI(){
+    var on = state.sound;
+    els.soundBtn.textContent = on ? "🔊" : "🔇";
+    els.soundBtn.classList.toggle("off", !on);
+    els.soundIconStart.textContent = on ? "🔊" : "🔇";
+    els.soundTxtStart.textContent = on ? "الصوت مفتوح" : "الصوت مكتوم";
+    els.soundBtn.setAttribute("aria-label", on ? "إيقاف الصوت" : "تشغيل الصوت");
+  }
+  function toggleSound(){
+    state.sound = !state.sound;
+    if(state.sound){ audio(); sfx.tap(); }
+    setSoundUI();
+  }
+
+  /* ---------- game flow ---------- */
+  function startGame(){
+    state.order = shuffle(QUESTIONS.map(function(_, i){ return i; })).slice(0, 25);
+    state.idx = 0;
+    state.score = 0;
+    state.correct = 0;
+    state.wrong = 0;
+    state.streak = 0;
+    state.bestStreak = 0;
+    state.fastest = 0;
+    els.scoreVal.textContent = ar(0);
+    show(els.game);
+    audio();
+    nextQuestion();
+  }
+
+  function nextQuestion(){
+    if(state.idx >= state.order.length){ finish(); return; }
+
+    var q = QUESTIONS[state.order[state.idx]];
+    state.locked = false;
+    state.timeLeft = TOTAL_TIME;
+
+    els.qNum.textContent = ar(state.idx + 1) + " / " + ar(state.order.length);
+    els.qtag.textContent = q.t;
+    els.qtext.textContent = q.q;
+    els.streakTxt.textContent = state.streak >= 2 ? ("🔥 " + ar(state.streak) + " متتالية") : "";
+
+    // build answers with straightened order
+    var opts = q.a.map(function(txt, i){ return {txt: txt, ok: i === q.c}; });
+    opts = shuffle(opts);
+    els.answers.innerHTML = "";
+    var keys = ["أ","ب","ج","د"];
+    opts.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ans";
+      b.innerHTML = '<span class="k">' + keys[i] + '</span><span>' + o.txt + '</span>';
+      b.dataset.ok = o.ok ? "1" : "0";
+      b.addEventListener("click", function(){ answer(b, o.ok); });
+      els.answers.appendChild(b);
+    });
+
+    els.answers.querySelectorAll(".ans").forEach(function(b){ b.disabled = false; });
+    els.timerbar.classList.remove("warn");
+    els.timerfill.style.transform = "scaleX(1)";
+    els.timeLeft.textContent = ar(TOTAL_TIME) + " ثانية";
+
+    // timer
+    cancelAnimationFrame(state.raf);
+    state.startTs = performance.now();
+    var lastWhole = TOTAL_TIME;
+    function tick(now){
+      var elapsed = (now - state.startTs) / 1000;
+      var left = Math.max(0, TOTAL_TIME - elapsed);
+      state.timeLeft = left;
+      els.timerfill.style.transform = "scaleX(" + (left / TOTAL_TIME) + ")";
+      if(left <= 5) els.timerbar.classList.add("warn");
+      var whole = Math.ceil(left);
+      if(whole !== lastWhole && whole <= 5 && whole > 0){
+        lastWhole = whole;
+        sfx.tick();
+      }
+      els.timeLeft.textContent = ar(whole) + " ثانية";
+      if(left <= 0){
+        if(!state.locked){ answer(null, null); }
+        return;
+      }
+      state.raf = requestAnimationFrame(tick);
+    }
+    state.raf = requestAnimationFrame(tick);
+  }
+
+  function answer(btn, isOk){
+    if(state.locked) return;
+    state.locked = true;
+    cancelAnimationFrame(state.raf);
+
+    var timedOut = (btn === null);
+    var used = Math.min(TOTAL_TIME, TOTAL_TIME - state.timeLeft);
+    var quickBonus = 0;
+    var gained = 0;
+
+    if(isOk){
+      var speed = Math.max(0, 1 - (used / TOTAL_TIME));
+      quickBonus = Math.round(speed * PER_Q);
+      gained = PER_Q + quickBonus;
+      state.score += gained;
+      state.correct++;
+      state.streak++;
+      if(state.streak > state.bestStreak) state.bestStreak = state.streak;
+      if(!state.fastest || used < state.fastest) state.fastest = used;
+      els.scoreVal.textContent = ar(state.score);
+      sfx.correct();
+      flash(true, "+" + ar(gained));
+    } else {
+      state.wrong++;
+      state.streak = 0;
+      sfx.wrong();
+      flash(false, timedOut ? "خلص الوقت" : "خطأ");
+    }
+
+    // paint the answers
+    els.answers.querySelectorAll(".ans").forEach(function(b){
+      b.disabled = true;
+      if(b.dataset.ok === "1"){ b.classList.add("correct"); }
+      else if(b === btn){ b.classList.add("wrong"); }
+      else { b.classList.add("dim"); }
+    });
+    if(timedOut){
+      els.timeLeft.textContent = "خلص الوقت";
+    }
+
+    setTimeout(function(){
+      state.idx++;
+      nextQuestion();
+    }, 950);
+  }
+
+  function flash(ok, text){
+    els.flashMark.textContent = ok ? ("✓  " + text) : (text === "خلص الوقت" ? "⏰" : "✗");
+    els.flashMark.style.fontSize = ok ? "52px" : "72px";
+    els.flash.classList.remove("show","ok","no");
+    void els.flash.offsetWidth;
+    els.flash.classList.add("show", ok ? "ok" : "no");
+  }
+
+  function finish(){
+    cancelAnimationFrame(state.raf);
+    var pct = state.correct / state.order.length;
+    var grade, sub, medal;
+    if(pct >= 0.85){ grade = "عفية"; sub = "عراقي ابن عراق، ما عندك نقص!"; medal = "🏆"; }
+    else if(pct >= 0.55){ grade = "زين"; sub = "تعرف هواية، بس بعد تكدر تتحسن."; medal = "🥈"; }
+    else { grade = "تحتاج تدريب"; sub = "ما مشكلة، العب مرة ثانية وتعلم!"; medal = "🥉"; }
+
+    els.grade.textContent = grade;
+    els.gsub.textContent = sub;
+    els.medal.textContent = medal;
+    els.endScore.textContent = ar(state.score);
+    els.stCorrect.textContent = ar(state.correct);
+    els.stWrong.textContent = ar(state.wrong);
+    els.stBest.textContent = ar(state.bestStreak);
+    els.stTime.textContent = state.fastest ? (ar(state.fastest.toFixed(1)) + "s") : "—";
+    show(els.end);
+    sfx.end();
+  }
+
+  /* ---------- share ---------- */
+  function share(){
+    var pct = Math.round(state.correct / state.order.length * 100);
+    var text = "شكد تعرف العراق؟ 🇮🇶\n" +
+      "جبت " + ar(state.score) + " نقطة، و" + ar(state.correct) + " من " + ar(state.order.length) + " صح (" + ar(pct) + "%).\n" +
+      "التقييم: " + els.grade.textContent + "\n" +
+      "جربها وطلع شكد تعرف!";
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      toast(ok ? "تم نسخ النتيجة ✅" : "انسخ النص بنفسك 🙏");
+      if(ok) sfx.tap();
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast("تم نسخ النتيجة ✅"); sfx.tap(); }, fallback);
+    } else { fallback(); }
+  }
+  var toastTimer = 0;
+  function toast(msg){
+    els.toast.textContent = msg;
+    els.toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ els.toast.classList.remove("show"); }, 1900);
+  }
+
+  /* ---------- bind ---------- */
+  el("playBtn").addEventListener("click", function(){ sfx.tap(); startGame(); });
+  el("againBtn").addEventListener("click", function(){ sfx.tap(); startGame(); });
+  el("shareBtn").addEventListener("click", share);
+  els.soundBtn.addEventListener("click", toggleSound);
+  els.soundBtnStart.addEventListener("click", toggleSound);
+
+  document.addEventListener("keydown", function(e){
+    if(els.game.classList.contains("on") && !state.locked){
+      var map = {"1":0,"2":1,"3":2,"4":3,"١":0,"٢":1,"٣":2,"٤":3};
+      if(e.key in map){
+        var btns = els.answers.querySelectorAll(".ans");
+        if(btns[map[e.key]]) btns[map[e.key]].click();
+      }
+    }
+    if(e.key === "Enter" && els.start.classList.contains("on")){ startGame(); }
+    if(e.key === "Enter" && els.end.classList.contains("on")){ startGame(); }
+  });
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden && !state.locked){ /* keep timer honest: elapsed time keeps running */ }
+  });
+
+  setSoundUI();
+})();
+</script>
+</body>
+</html>
